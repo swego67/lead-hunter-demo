@@ -1,0 +1,68 @@
+database_path: data/organizations.sqlite3
+log_path: logs/app.log
+request_delay: 1.5
+timeout_ms: 30000
+headless: true
+# Сборщик открывает обычное окно браузера, как рабочая ZIP-версия.
+# Анализ сайтов по-прежнему использует отдельный параметр headless выше.
+collector_headless: false
+# Необязательно: путь к установленному Chromium; оставьте пустым для Chromium Playwright.
+browser_executable_path: null
+debug_dir: data/debug
+country: Россия
+default_location:
+  city: Краснодар
+locations:
+  Россия:
+    Краснодар:
+      aliases:
+      - Краснодар
+      - г. Краснодар
+      - город Краснодар
+      - Краснодар, Краснодарский край
+      - Краснодар городской округ
+city_slugs:
+  Краснодар: krasnodar
+  Новороссийск: novorossiysk
+  Армавир: armavir
+selectors:
+  card: a[href*='/firm/']
+  name: '[class*=''title''], [class*=''name'']'
+  address: a[href*='/geo/']
+  phone: a[href^='tel:'], [class*='phone']
+  website: a[href^='http']
+  category: a[href*='/rubricId/']
+website:
+  max_pages: 5
+  search_enabled: true
+  search_max_candidates: 4
+  timeout_ms: 15000
+  recheck_after_hours: 168
+  concurrency: 3
+  performance_good_seconds: 3.0
+  desktop_viewport:
+    width: 1920
+    height: 1080
+  mobile_viewport:
+    width: 390
+    height: 844
+website_scoring:
+  mobile_layout: 25
+  mobile_text: 15
+  missing_viewport: 10
+  dated_presentation: 30
+  desktop_text: 12
+  no_hierarchy: 8
+  no_contact_action: 8
+  broken_images: 12
+  no_https: 3
+  broken_links: 2
+lead_scoring:
+  high: 70
+  medium: 30
+  weights:
+    dated_presentation: 40
+    mobile_usability: 35
+    desktop_text: 10
+    no_contact_action: 10
+    broken_images: 10

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Hunter</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">LH</div><div><strong>Lead Hunter</strong><span>поиск клиентов</span></div></div>
+      <nav>
+        <button class="nav-item active" data-section="overview"><span>⌂</span> Обзор</button>
+        <button class="nav-item" data-section="collect"><span>＋</span> Новый сбор</button>
+        <button class="nav-item" data-section="site-check"><span>✓</span> Проверить сайт</button>
+        <button class="nav-item" data-section="organizations"><span>▦</span> Организации</button>
+        <button class="nav-item" data-section="jobs"><span>◷</span> Задачи</button>
+        <button class="nav-item" data-section="logs"><span>≡</span> Логи</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><div><strong>Локальный сервис</strong><small id="server-time">проверка…</small></div></div>
+    </aside>
+
+    <main>
+      <header>
+        <div><p class="eyebrow">LEAD HUNTER · ЛОКАЛЬНЫЙ MVP</p><h1 id="page-title">Обзор</h1></div>
+        <div class="header-actions"><button class="button ghost" id="diagnose-btn">Диагностика</button><a class="button primary" href="/download/organizations.csv">Скачать CSV</a></div>
+      </header>
+
+      <section id="overview" class="page active">
+        <div class="hero">
+          <div><span class="pill">РОССИЯ · КРАСНОДАР · СОБСТВЕННЫЙ САЙТ</span><h2>Находите бизнесы,<br>которым нужен новый сайт.</h2><p>Поиск официальных сайтов, проверка удобства и снимки экрана. Приоритет — устаревшие и неудобные сайты-визитки.</p></div>
+          <button class="hero-action" data-open-collect><span>Запустить</span><strong>поиск лидов →</strong></button>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="grid two">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">ПОСЛЕДНИЕ ДАННЫЕ</p><h3>Новые организации</h3></div><button class="text-button" data-section-link="organizations">Все лиды →</button></div><div class="table-wrap"><table class="recent-orgs-table"><thead><tr><th>Организация</th><th>Город</th><th>Оценка</th></tr></thead><tbody id="recent-orgs"></tbody></table></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">АКТИВНОСТЬ</p><h3>Последние задачи</h3></div><button class="text-button" data-section-link="jobs">История →</button></div><div id="recent-tasks" class="task-list"></div></article>
+        </div>
+      </section>
+
+      <section id="collect" class="page">
+        <div class="grid collect-grid">
+          <article class="panel form-panel lead-form">
+            <p class="eyebrow">ОСНОВНОЙ РЕЖИМ</p><h3>LEAD HUNTER</h3>
+            <form id="collect-form">
+              <input type="hidden" name="source" value="2gis"><input type="hidden" name="lead_hunter" value="1">
+              <div class="form-row"><label>Страна<input name="country" value="Россия" readonly></label><label>Город<select name="city"><option value="Краснодар">Краснодар</option></select></label></div>
+              <label>Категория<input name="query" value="металлоконструкции" placeholder="Например: стоматологии" required></label>
+              <label>Лимит<input name="limit" type="number" value="3" min="1" max="5000" required></label>
+              <div class="checks"><label><input name="debug" type="checkbox"> Подробная диагностика</label><label><input name="fresh" type="checkbox"> Начать заново</label></div>
+              <button class="button primary wide" type="submit">Найти лиды</button>
+            </form>
+          </article>
+          <article class="panel form-panel">
+            <p class="eyebrow">ОБРАТНАЯ СОВМЕСТИМОСТЬ</p><h3>Обычный пакетный сбор</h3>
+            <form id="batch-form">
+              <label>Источник<select name="source"><option value="2gis">2ГИС</option><option value="yandex">Яндекс Карты — скоро</option></select></label>
+              <label>Запросы<textarea name="lines" rows="8" placeholder="Краснодар|металлоконструкции&#10;Сочи|металлопрокат" required></textarea><small>Одна строка — один запрос. Формат: город|запрос</small></label>
+              <div class="form-row"><label>Лимит на запрос<input name="limit" type="number" value="3" min="1" max="5000"></label><div class="checks vertical"><label><input name="debug" type="checkbox"> Debug</label><label><input name="fresh" type="checkbox"> Заново</label></div></div>
+              <button class="button dark wide" type="submit">Запустить пакет</button>
+            </form>
+          </article>
+        </div>
+        <article class="panel live-panel"><div class="panel-head"><div><p class="eyebrow">В РЕАЛЬНОМ ВРЕМЕНИ</p><h3>Текущие процессы</h3></div><button class="button ghost small" id="selftest-btn">Самопроверка</button></div><div id="live-tasks" class="task-list"></div></article>
+      </section>
+
+      <section id="site-check" class="page">
+        <div class="grid site-check-grid">
+          <article class="panel form-panel">
+            <p class="eyebrow">НЕЗАВИСИМО ОТ 2ГИС</p><h3>Проверить один сайт</h3>
+            <p class="muted">Выполняет desktop/mobile-анализ, создаёт снимки и рассчитывает Website Score. URL не связывается с реальной организацией, поэтому Lead Score не рассчитывается.</p>
+            <form id="site-check-form">
+              <label>URL сайта<input name="url" type="url" placeholder="https://example.com" required></label>
+              <button class="button primary wide" type="submit">Запустить проверку</button>
+            </form>
+          </article>
+          <article class="panel form-panel demo-panel">
+            <p class="eyebrow">ВОСПРОИЗВОДИМАЯ ДЕМОНСТРАЦИЯ</p><h3><span class="demo-tag">DEMO</span> Полный сценарий</h3>
+            <p>Анализирует встроенную локальную страницу с заранее известными проблемами. Создаёт учебную запись, Website Score, Lead Score, причины, снимки и строку CSV.</p>
+            <p class="muted">Это вымышленные данные. Они не получены из 2ГИС и не относятся к реальной организации.</p>
+            <button class="button dark wide" id="demo-btn" type="button">Создать или обновить DEMO</button>
+          </article>
+        </div>
+        <article class="panel info-panel"><strong>Если 2ГИС показывает CAPTCHA</strong><p>Сбор безопасно останавливается со статусом «заблокировано». Не повторяйте запрос автоматически: продолжите через ручную проверку URL или DEMO-сценарий.</p><button class="text-button" id="site-results-btn">Показать все результаты →</button></article>
+      </section>
+
+      <section id="organizations" class="page">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">БАЗА ДАННЫХ</p><h3>Лиды</h3></div><div class="search"><input id="org-search" placeholder="Название, категория, город…"><button id="search-btn">Найти</button></div></div>
+          <div class="lead-filters" id="lead-filters">
+            <label><input id="filter-lead" type="checkbox" checked> Режим Lead Hunter</label>
+            <label><input id="filter-own-site" type="checkbox" checked> Только с собственным сайтом</label>
+            <label>Качество сайта <span><input id="filter-website-min" type="number" min="0" max="100" value="0"> — <input id="filter-website-max" type="number" min="0" max="100" value="100"></span></label>
+            <label>Приоритет редизайна <span><input id="filter-lead-min" type="number" min="0" max="100" value="0"> — <input id="filter-lead-max" type="number" min="0" max="100" value="100"></span></label>
+            <label><input id="filter-redesign" type="checkbox" checked> Кандидаты на редизайн</label>
+            <label><input id="filter-one-page" type="checkbox"> Только одностраничные</label>
+            <label><input id="filter-outdated" type="checkbox"> Только устаревшие сайты</label>
+            <label><input id="filter-no-mobile" type="checkbox"> Только без мобильной адаптации</label>
+            <label><input id="filter-no-https" type="checkbox"> Только без HTTPS</label>
+            <label>Приоритет<select id="filter-priority"><option value="">Все</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></label>
+            <label>Обращение<select id="filter-contact-status"><option value="">Все статусы</option><option>Не связывались</option><option>Не дозвонились</option><option>Перезвонить позже</option><option>Заинтересован</option><option>Думает над предложением</option><option>Отказался</option><option>Договорились о встрече</option><option>Сделка заключена</option></select></label>
+            <label><input id="filter-exclude-refused" type="checkbox"> Скрыть отказавшихся</label>
+            <label><input id="filter-needs-callback" type="checkbox"> Кому пора перезвонить</label>
+          </div>
+          <p class="mobile-scroll-hint">Таблицу можно прокручивать влево и вправо.</p>
+          <div class="table-wrap" tabindex="0" aria-label="Таблица организаций с горизонтальной прокруткой"><table class="organizations-table"><thead><tr><th>Организация</th><th>Категория</th><th>Город</th><th>Сайт</th><th>Качество сайта</th><th>One Page</th><th>Mobile</th><th>Редизайн</th><th>Priority</th><th>Обращение</th></tr></thead><tbody id="organizations-table"></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="jobs" class="page"><article class="panel"><div class="panel-head"><div><p class="eyebrow">ИСТОРИЯ</p><h3>Задачи сбора</h3><p>Сохранённые карточки накапливаются между запусками. Сетевые запросы и новые результаты указаны в истории попыток внутри задачи.</p></div><button class="button ghost small" id="refresh-jobs">Обновить</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Запрос</th><th>Последний статус</th><th>Результаты</th><th>Обновлено</th></tr></thead><tbody id="jobs-table"></tbody></table></div></article></section>
+      <section id="logs" class="page"><article class="panel logs-panel"><div class="panel-head"><div><p class="eyebrow">СИСТЕМНЫЙ ЖУРНАЛ</p><h3>Последние события</h3></div><button class="button ghost small" id="refresh-logs">Обновить</button></div><pre id="log-output">Загрузка…</pre></article></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-card" tabindex="-1"><button class="modal-close" type="button" aria-label="Закрыть">×</button><p class="eyebrow">РЕЗУЛЬТАТ</p><h3 id="modal-title">Диагностика</h3><div id="modal-content"></div></div></div>
+  <div id="job-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="job-modal-title" aria-hidden="true"><div class="modal-card job-modal-card" tabindex="-1"><button class="modal-close" type="button" aria-label="Закрыть">×</button><p class="eyebrow">РЕЗУЛЬТАТЫ ЗАДАЧИ</p><h3 id="job-modal-title">Задача</h3><div id="job-modal-summary" class="job-summary"></div><div id="job-modal-content" class="job-results"></div></div></div>
+  <div id="lead-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" aria-hidden="true"><div class="modal-card lead-modal-card" tabindex="-1"><button class="modal-close" type="button" aria-label="Закрыть">×</button><p class="eyebrow">КАРТОЧКА ЛИДА</p><h2 id="lead-modal-title" class="sr-only">Карточка лида</h2><div id="lead-modal-content"></div></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>

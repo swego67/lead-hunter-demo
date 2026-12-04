@@ -1,0 +1,122 @@
+/* Research, jobs, messages and settings share the workspace rhythm. */
+.react-research-grid, .settings-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 22px; }
+.react-research-panel > p, .react-analysis-launcher > div > p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.react-research-panel > .button { margin-top: 22px; }
+.react-research-form { margin-top: 22px; }
+.react-research-form fieldset { display: grid; gap: 16px; border: 0; padding: 0; margin: 0; }
+.react-research-form .caption, .react-research-form .react-local-badge { margin: 0; }
+.react-research-form .button { justify-self: start; }
+.react-research-note { margin: 28px 0; padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+.react-research-note h3 { margin-bottom: 9px; }
+.react-research-note p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.react-research-steps { padding-left: 23px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+.react-research-steps li { padding-left: 4px; margin: 12px 0; }
+.react-research-steps li::marker { color: var(--accent); font-weight: 700; }
+.react-research-result { padding: 22px; margin-top: 24px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 13px; }
+.react-research-result p { font-size: 14px; margin: 12px 0 18px; }
+.react-analysis-launcher { margin-top: 24px; }
+.react-analysis-launcher > div > h2 { margin-bottom: 12px; }
+.react-analysis-launcher .react-research-form { max-width: 760px; }
+.react-analysis-launcher .workspace-note { margin: 24px 0 0; }
+.react-preview-results { margin-top: 24px; }
+.google-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block: 20px; }
+.google-preview-card { padding: 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); overflow-wrap: anywhere; }
+.google-preview-card p { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.google-preview-card small { display: block; margin-top: 10px; }
+.react-job-filters { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin: 24px 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
+.react-job-filters label { display: grid; gap: 8px; flex: 1; min-width: 160px; font-size: 13px; font-weight: 600; }
+.job-list { display: grid; gap: 16px; }
+.job-card { min-width: 0; padding: 25px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.react-job-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.react-job-heading h2 { font-size: 20px; line-height: 1.5; }
+.react-job-heading h2 a { color: var(--ink); }
+.react-job-heading h2 a:hover { color: var(--accent); }
+.job-main > p { margin: 10px 0 17px; color: var(--muted); font-size: 13px; }
+.job-main > .react-local-badge { margin-bottom: 18px; }
+.job-main > .error-text { color: var(--danger); }
+.job-status { display: inline-flex; align-items: center; width: fit-content; flex-shrink: 0; padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 650; color: var(--muted); background: var(--surface-soft); }
+.job-status.completed { color: var(--accent); background: var(--accent-soft); }
+.job-status.failed, .job-status.interrupted { color: var(--danger); background: var(--danger-soft); }
+.job-status.running, .job-status.queued { color: var(--blue-ink); background: var(--blue-soft); }
+.job-status.stopping, .job-status.partial { color: var(--warning); background: var(--warning-soft); }
+.job-metrics { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 17px; border-top: 1px solid var(--line); margin-bottom: 3px; color: var(--muted); font-size: 12px; }
+.job-metrics strong { color: var(--ink); font-weight: 600; }
+.job-card .form-actions .button { font-size: 13px; }
+.react-job-details { border-top: 1px solid var(--line); margin-top: 23px; padding-top: 14px; font-size: 14px; }
+.react-job-details h3 { margin-top: 20px; }
+.job-events { padding-left: 24px; font-size: 13px; line-height: 1.8; }
+.job-events li { padding-left: 6px; margin: 12px 0; }
+.job-events li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
+.document-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.document-card { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; min-width: 0; padding: 27px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); box-shadow: var(--shadow); transition: border-color 140ms ease, box-shadow 140ms ease; }
+.document-card:hover { border-color: var(--line-strong); box-shadow: var(--raised-shadow); }
+.document-card > .icon { width: 43px; height: 43px; padding: 11px; margin-bottom: 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.document-card > strong { font-size: 20px; line-height: 1.5; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.document-card > span:not(.source-badge) { color: var(--muted); font-size: 13px; }
+.document-card > small { margin-top: auto; padding-top: 14px; color: var(--accent); font-size: 13px; }
+.settings-grid { gap: 24px; }
+.settings-grid > .surface { height: 100%; overflow-wrap: anywhere; }
+.settings-grid > .surface > p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.settings-grid .react-crm-form { margin-bottom: 18px; }
+.integration-state > div { display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr); gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.integration-state > div > span { color: var(--muted); }
+.integration-state > div > strong { font-weight: 650; }
+.integration-state > .caption { margin-top: 22px; }
+.react-settings-backup > .button { margin-top: 8px; }
+.restore-help { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.restore-help > summary { color: var(--accent); font-weight: 650; }
+.restore-help > p { margin-top: 12px; line-height: 1.8; }
+.react-backup-result { margin-top: 24px; padding: 19px; border: 1px solid var(--line); border-radius: 13px; background: var(--accent-soft); }
+.react-backup-result > p { margin: 10px 0 16px; font-size: 13px; }
+.react-storage-selection { display: grid; gap: 13px; margin: 24px 0 16px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
+.react-storage-selection legend { padding-inline: 8px; font-size: 14px; font-weight: 650; }
+.react-storage-selection > p { color: var(--muted); }
+.react-storage-selection .react-authorization { font-size: 13px; }
+.react-storage-selection .button { justify-self: start; font-size: 13px; }
+.react-settings-legacy { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 22px; align-items: center; }
+.react-settings-legacy h2 { margin: 0; font-size: 18px; }
+.react-settings-legacy p { grid-column: 1; }
+.react-settings-legacy .button { grid-column: 2; grid-row: 1 / 3; }
+.section-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-block: 34px 22px; }
+.ai-overview { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 38px; padding: 42px; background: radial-gradient(ellipse at 5% 50%, var(--ambient), transparent 65%) var(--surface); }
+.ai-overview h2 { font-size: 33px; letter-spacing: -.045em; margin: 17px 0; }
+.ai-overview p { max-width: 65ch; font-size: 15px; color: var(--muted); line-height: 1.8; }
+.ai-overview .caption { font-size: 13px; }
+.ai-orbit { position: relative; width: 180px; height: 180px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 67%); }
+.ai-orbit::before, .ai-orbit::after { content: ''; position: absolute; inset: 18px; border: 1px solid var(--line); border-radius: 50%; }
+.ai-orbit::after { inset: 38px; }
+.ai-orbit > .icon { width: 54px; height: 54px; color: var(--accent); }
+.ai-capability { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.ai-capability > .icon { width: 42px; height: 42px; color: var(--accent); background: var(--accent-soft); padding: 10px; border-radius: 12px; margin-bottom: 8px; }
+.ai-capability p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.ai-capability .text-link { margin-top: auto; padding-top: 8px; }
+@container workspace (max-width: 1050px) {
+  .react-research-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .document-grid, .google-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-capabilities { grid-template-columns: minmax(0, 1fr); }
+  .ai-overview { grid-template-columns: 140px minmax(0, 1fr); padding: 30px; gap: 28px; }
+  .ai-orbit { width: 135px; height: 135px; }
+}
+@media (max-width: 680px) {
+  .react-research-grid, .settings-grid, .document-grid, .google-preview-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .react-research-note, .react-research-result { padding: 17px; }
+  .react-job-filters { padding: 17px; gap: 14px; }
+  .react-job-filters label { flex-basis: 100%; min-width: 0; }
+  .react-job-heading { flex-direction: column; gap: 10px; }
+  .react-job-heading h2 { font-size: 19px; }
+  .job-card { padding: 20px; }
+  .job-card .form-actions { align-items: stretch; flex-direction: column; }
+  .job-card .form-actions .text-link { margin-block: 3px; }
+  .job-metrics { flex-direction: column; gap: 11px; }
+  .document-card { padding: 23px; }
+  .integration-state > div { grid-template-columns: minmax(0, 1fr); gap: 7px; padding-block: 16px; }
+  .react-settings-legacy { display: block; }
+  .react-settings-legacy h2 { margin-bottom: 12px; }
+  .react-settings-legacy .button { margin-top: 20px; }
+  .ai-overview { grid-template-columns: minmax(0, 1fr); padding: 25px; gap: 25px; }
+  .ai-orbit { width: 120px; height: 120px; }
+  .ai-orbit > .icon { width: 40px; height: 40px; }
+  .ai-orbit::before { inset: 14px; }
+  .ai-orbit::after { inset: 28px; }
+  .ai-overview h2 { font-size: 28px; }
+}

@@ -1,0 +1,44 @@
+/* Responsive defaults respect saved column preference on wide screens. */
+@media(min-width:1280px){.company-workspace .company-grid{grid-template-columns:repeat(var(--workspace-columns,4),minmax(0,1fr))!important}}
+@media(min-width:1101px) and (max-width:1279px){.company-workspace .company-grid{grid-template-columns:repeat(min(var(--workspace-columns,4),3),minmax(0,1fr))!important}}
+@media(min-width:681px) and (max-width:1100px){.company-workspace .company-grid{grid-template-columns:repeat(min(var(--workspace-columns,4),2),minmax(0,1fr))!important}}
+@media(max-width:680px){.company-workspace .company-grid{grid-template-columns:minmax(0,1fr)!important}}
+.overview-next-action{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 24px}.overview-next-action a{color:var(--accent);text-decoration:underline}
+
+.project-explorer{min-width:0}.explorer-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}.explorer-toolbar nav{flex:1;min-width:150px;overflow-wrap:anywhere}.explorer-toolbar nav button{border:0;background:transparent;color:var(--ink);font:inherit;padding:8px;cursor:pointer}.explorer-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding-top:20px}.explorer-entry{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-width:0;text-align:left;font:inherit}.explorer-entry>span{font-size:38px}.explorer-entry strong{overflow-wrap:anywhere}.explorer-entry small{color:var(--muted)}button.explorer-entry{cursor:pointer}button.explorer-entry:hover{border-color:var(--accent);background:var(--accent-soft)}.explorer-entry a{color:var(--accent);text-decoration:underline}.explorer-new-folder{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0}.explorer-new-folder label{display:grid;gap:8px}.explorer-new-folder input{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.explorer-empty{padding:30px;color:var(--muted)}@media(max-width:500px){.explorer-list{grid-template-columns:1fr}.explorer-toolbar nav{order:-1;flex-basis:100%}}
+
+.explorer-demo-card{position:relative;isolation:isolate;overflow:hidden;padding:0;min-height:250px;justify-content:flex-end;background:#201812}
+.explorer-demo-background{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.explorer-demo-background .react-demo-preview{border:0;border-radius:0;margin:0;background:#201812;width:100%;height:100%;min-height:0}
+.explorer-demo-background .react-comparison-viewport{width:100%;overflow:hidden}
+.explorer-demo-background iframe{transform-origin:top left;border:0;display:block;pointer-events:none}
+.explorer-demo-card::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 15%,rgba(12,9,7,.25) 42%,rgba(12,9,7,.95) 100%);pointer-events:none}
+.explorer-demo-caption{display:flex;flex-direction:column;gap:9px;padding:20px;width:100%;box-sizing:border-box;color:#fff;overflow-wrap:anywhere}
+.explorer-demo-caption strong{font-size:18px;line-height:1.35;text-shadow:0 1px 5px #000}
+.explorer-demo-caption small{color:#e0d7cf}.explorer-demo-caption a{color:#ffc18c;width:fit-content}
+.explorer-demo-caption a:focus-visible{outline:2px solid #ffc18c;outline-offset:4px}
+.explorer-demo-background .react-error,.explorer-demo-background [role=status]{font-size:12px;padding:12px;color:#ddd}
+
+.telegram-dialog{width:min(920px,calc(100vw - 32px));max-height:90vh;overflow:auto;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--canvas);color:var(--ink)}.telegram-dialog::backdrop{background:#0009}.telegram-recipients{display:grid;gap:18px;margin:20px 0}.telegram-dialog textarea,.telegram-dialog input:not([type=checkbox]){width:100%;box-sizing:border-box;min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}.telegram-dialog label{display:grid;gap:8px}.telegram-dialog .select-all{display:flex;align-items:flex-start;margin-top:16px}.telegram-dialog footer{position:sticky;bottom:-24px;padding:16px 0;background:var(--canvas)}.telegram-settings .react-crm-form{display:grid;gap:14px}.telegram-dialog .page-heading h1{font-size:28px}.telegram-recipient h2{font-size:20px}.telegram-recipient>p{overflow-wrap:anywhere}.telegram-service{margin-top:20px}@media(max-width:500px){.telegram-dialog{padding:16px}.telegram-dialog .page-heading{flex-wrap:wrap}.telegram-dialog footer{bottom:-16px}}
+
+.telegram-login-qr{display:block;width:264px;height:264px;max-width:100%;object-fit:contain;background:#fff;border:12px solid #fff;box-sizing:border-box;border-radius:12px;image-rendering:pixelated}.telegram-qr-login{display:grid;gap:12px;justify-items:start}.telegram-qr-login>p{max-width:520px;line-height:1.6}
+
+.message-company-picker{display:grid;gap:16px;margin:20px 0;padding:24px}.message-company-picker>label{display:grid;gap:8px}.message-company-picker input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}.message-company-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;max-height:380px;overflow:auto}.message-company-option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;cursor:pointer}.message-company-option input{flex:0 0 auto;margin-top:4px}.message-company-option span{min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}.message-company-option small{color:var(--muted)}.telegram-composer{padding:24px;min-width:0;box-sizing:border-box}.telegram-composer input:not([type=checkbox]),.telegram-composer textarea{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}.telegram-composer label{display:grid;gap:8px}.telegram-composer .select-all{display:flex;align-items:flex-start}.telegram-batch-actions .button{white-space:normal;overflow-wrap:anywhere}.telegram-composer h2{overflow-wrap:anywhere}@media(max-width:500px){.message-company-picker,.telegram-composer{padding:16px}.telegram-composer .page-heading{flex-wrap:wrap}}
+
+.draft-preparation-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.draft-preparation-dialog::backdrop { background: #0009; }
+.draft-preparation-dialog form { display: grid; gap: 14px; }
+.draft-preparation-dialog label { display: grid; gap: 6px; }
+.draft-preparation-dialog .select-all,
+.draft-preparation-heading { display: flex; align-items: center; gap: 8px; }
+.draft-preparation-heading { justify-content: space-between; }
+.draft-preparation-heading h2, .draft-preparation-dialog p { margin: 0; }
+.draft-preparation-dialog input:not([type=checkbox]) { min-width: 0; width: 100%; }

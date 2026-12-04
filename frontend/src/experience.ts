@@ -1,0 +1,6 @@
+import {useEffect,useState} from 'react';
+import {request} from './api';
+export type Experience={weather:boolean;clock:boolean;city:string;lat:number|null;lon:number|null;location_source:'network'|'device'|'saved';support_url:string;hosting_url:string};
+export const initialExperience:Experience={weather:true,clock:true,city:'',lat:null,lon:null,location_source:'network',support_url:'',hosting_url:''};
+export function useExperience(){const [settings,setSettings]=useState<Experience>(initialExperience),[ready,setReady]=useState(false);useEffect(()=>{let alive=true;const update=(e:Event)=>{const {locationOnly,...d}=(e as CustomEvent<Experience&{locationOnly?:boolean}>).detail;setSettings(current=>locationOnly?{...current,city:d.city,lat:d.lat,lon:d.lon,location_source:d.location_source}:d);};window.addEventListener('lh:experience',update);void request('/api/experience').then(r=>{if(alive){setSettings(r.settings as Experience);setReady(true);}}).catch(()=>{if(alive)setReady(true);});return()=>{alive=false;window.removeEventListener('lh:experience',update);};},[]);return {settings,setSettings,ready};}
+export async function saveExperience(settings:Experience,locationOnly=false){const r=await request('/api/experience',settings);const next=r.settings as Experience;window.dispatchEvent(new CustomEvent('lh:experience',{detail:{...next,locationOnly}}));return next;}

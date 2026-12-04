@@ -1,0 +1,21 @@
+/* Stronger hierarchy follows the user's palette in both themes. */
+.button.primary{font-weight:800;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 25%,transparent);border:1px solid color-mix(in srgb,var(--accent) 70%,var(--ink))}
+.button.secondary,.icon-button{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));background:color-mix(in srgb,var(--surface-raised) 92%,var(--accent));color:var(--ink);font-weight:700}
+.button:not(:disabled):hover,.icon-button:not(:disabled):hover{border-color:var(--accent);box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 18%,transparent)}
+.button:focus-visible,.icon-button:focus-visible,.company-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.company-tile,.parser-candidate{border:1px solid color-mix(in srgb,var(--ink) 24%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--surface-raised) 94%,var(--accent)),var(--surface));box-shadow:0 8px 26px #00000016;overflow:hidden}
+.company-tile:hover,.company-tile:focus-within,.parser-candidate:hover,.parser-candidate:focus-within{border-color:var(--accent);box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 18%,transparent)}
+.card-name,.parser-candidate h3{font-weight:800}.card-quick-actions{padding-top:12px}.company-check{accent-color:var(--accent)}
+.filter-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:100px;background:var(--accent);color:var(--on-accent)}
+.filter-panel{color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:22px;padding:0;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-shadow:0 24px 80px #0008;overflow:auto}
+.filter-panel::backdrop{background:#071014aa;backdrop-filter:blur(5px)}
+.filter-panel>header,.filter-panel>footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;background:var(--surface);position:sticky;z-index:1}
+.filter-panel>header{top:0;border-bottom:1px solid var(--line)}.filter-panel>footer{bottom:0;border-top:1px solid var(--line)}.filter-panel h2{margin:0;font-size:22px}
+.filter-panel-content{padding:24px}.filter-panel .crm-filters,.filter-panel .parser-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.candidate-contacts{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.candidate-contacts>summary{cursor:pointer;font-weight:700}.candidate-contacts .contact-block{margin-top:12px;overflow-wrap:anywhere}
+.appearance-leave-dialog{color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;padding:24px;width:min(520px,calc(100vw - 32px));box-shadow:0 24px 80px #0008}.appearance-leave-dialog::backdrop{background:#071014aa;backdrop-filter:blur(5px)}.appearance-leave-dialog h2{margin:0 0 12px}.appearance-leave-dialog .form-actions{flex-wrap:wrap;justify-content:flex-end}.appearance-leave-dialog .react-error{margin:12px 0}
+.filter-panel .parser-filters{position:static;padding:0;border:0;max-height:none;box-shadow:none;background:transparent}.filter-panel .parser-filters h2{display:none}
+.parser-layout.parser-layout-compact{display:block}.search-criteria-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}.parser-layout-compact .parser-main{width:100%}.parser-result-tools>.filter-trigger{margin-top:14px}
+.history-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}.history-heading h3{margin:0}.filter-toolbar{grid-template-columns:1fr}.company-workspace>.filter-trigger{margin:14px 0}
+@media(prefers-reduced-motion:no-preference){.filter-panel[open]{animation:filter-enter var(--workspace-motion,160ms) ease-out}.company-tile,.parser-candidate{transition:border-color var(--workspace-motion,160ms),box-shadow var(--workspace-motion,160ms)}@keyframes filter-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}}
+@media(max-width:680px){.filter-panel{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:16px}.filter-panel-content{padding:18px}.filter-panel>header,.filter-panel>footer{padding:16px}.filter-panel .crm-filters,.filter-panel .parser-filter-row{grid-template-columns:1fr}.history-heading .button{width:100%}}

@@ -1,0 +1,3 @@
+# Build-time only. End users receive a frozen backend and need no Python.
+-r requirements.txt
+PyInstaller==6.22.3

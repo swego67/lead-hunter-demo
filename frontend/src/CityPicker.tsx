@@ -1,0 +1,12 @@
+import {useEffect,useRef,useState} from 'react';
+import {request,record} from './api';
+import {messageOf} from './navigation';
+export type WeatherPlace={city:string;label:string;lat:number;lon:number};
+export function CityPicker({disabled=false,onSelect}:{disabled?:boolean;onSelect:(place:WeatherPlace)=>void|Promise<void>}){
+ const [query,setQuery]=useState(''),[results,setResults]=useState<WeatherPlace[]|null>(null),[busy,setBusy]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState('');
+ const alive=useRef(true);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
+ useEffect(()=>{setResults(null);setError('');if(disabled||query.trim().length<2){setBusy(false);return;}const pending=new AbortController();const timer=setTimeout(()=>{setBusy(true);void request('/api/location/search?q='+encodeURIComponent(query.trim()),undefined,pending.signal).then(r=>{if(!Array.isArray(r.cities)||!r.cities.every(v=>record(v)&&typeof v.city==='string'&&typeof v.label==='string'&&typeof v.lat==='number'&&typeof v.lon==='number'))throw Error('Не удалось прочитать список городов');if(!pending.signal.aborted)setResults(r.cities as WeatherPlace[]);}).catch(e=>{if(!pending.signal.aborted)setError(messageOf(e));}).finally(()=>{if(!pending.signal.aborted)setBusy(false);});},350);return()=>{clearTimeout(timer);pending.abort();};},[query,disabled]);
+ async function select(place:WeatherPlace){if(saving||disabled)return;setSaving(true);setError('');try{await onSelect(place);if(alive.current){setResults(null);setQuery('');}}catch(e){if(alive.current)setError(messageOf(e));}finally{if(alive.current)setSaving(false);}}
+ return <section className="city-picker" aria-label="Выбор города для погоды"><label>Ваш город<input autoComplete="off" aria-label="Город для погоды" maxLength={100} value={query} disabled={disabled||saving} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')setQuery('');if(e.key==='Enter'){e.preventDefault();if(results?.length===1)void select(results[0]!);}}} placeholder="Например, Краснодар"/></label>{busy?<small role="status">Ищем города…</small>:null}{error?<p role="alert" className="react-error">{error}</p>:null}{results?<div className="city-picker-results" role="group" aria-label="Найденные города">{results.length?results.map(place=><button type="button" key={`${place.lat},${place.lon}`} disabled={disabled||saving} onClick={()=>void select(place)}>{place.label}</button>):<p role="status">Город не найден. Уточните название.</p>}</div>:null}</section>;
+}

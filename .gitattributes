@@ -1,0 +1,21 @@
+# Keep the existing formatting of archived project documents unchanged.
+
+# Keep Vite's HTML source and generated entry point stable on Windows.
+frontend/index.html text eol=lf
+platform_app/react_dist/index.html text eol=lf
+docs/code/index.html text eol=lf
+
+# Generated Three.js shader strings retain upstream whitespace and stable bytes.
+platform_app/react_dist/assets/*.js text eol=lf whitespace=-blank-at-eol,-space-before-tab
+platform_app/react_dist/assets/*.css text eol=lf
+frontend/public/THREE-LICENSE.txt text eol=lf
+platform_app/react_dist/THREE-LICENSE.txt text eol=lf
+
+# Preserve Markdown hard breaks in the user's archived design prompts.
+docs/design/references/*.md whitespace=-blank-at-eol,-blank-at-eof
+
+docs/project_management/PROJECT_AUDIT.md whitespace=-blank-at-eol,-blank-at-eof
+docs/project_management/REPOSITORY_MIGRATION_PLAN.md whitespace=-blank-at-eol,-blank-at-eof
+docs/project_management/SPRINT_GAP_ANALYSIS.md whitespace=-blank-at-eol,-blank-at-eof
+docs/sprint_1/interface/interface_report.md whitespace=-blank-at-eof
+docs/sprint_1/interface/ui_ux_parser_review.md whitespace=-blank-at-eof

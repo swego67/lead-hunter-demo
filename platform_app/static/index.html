@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142932">
+  <meta name="color-scheme" content="light dark">
+  <title>Lead Hunter — рабочее пространство</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/workspace-polish.css">
+  <link rel="icon" href="/brand.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <aside class="sidebar" id="sidebar" aria-label="Рабочие инструменты Lead Hunter">
+    <a class="brand" href="#companies" aria-label="Lead Hunter, компании"><img class="brand-symbol" src="/brand.svg" width="36" height="36" alt=""><span class="brand-wordmark">Lead Hunter<small>Рабочее пространство</small></span></a>
+    <div class="sidebar-controls"><button class="sidebar-pin" id="sidebar-pin" aria-label="Закрепить меню" aria-pressed="false">⊞</button><button class="sidebar-close" id="sidebar-close" aria-label="Закрыть меню">×</button></div>
+    <div class="workspace-label"><span class="workspace-avatar">L</span><div>Личное пространство<small>На этом компьютере</small></div></div>
+    <p class="nav-label">Инструменты</p>
+    <nav id="navigation" aria-label="Основная навигация"></nav>
+    <div class="sidebar-bottom"><div class="build-badge"><span></span> Внутренняя версия · 0.15</div><p>Исследуйте. Проверяйте.<br>Сохраняйте главное.</p><div class="sidebar-rule"></div></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><button class="mobile-menu-toggle icon-button" id="mobile-menu-toggle" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">☰</button><div class="breadcrumb">Рабочее пространство<span>/</span><strong id="breadcrumb-page">Компании</strong></div><div class="topbar-status"><span class="connection-dot"></span><span id="connection-label">Подключение…</span><span class="topbar-divider"></span><img class="user-avatar" src="/brand.svg" width="32" height="32" alt="Lead Hunter" title="Локальное пространство без серверного аккаунта"></div></header>
+    <main id="main" tabindex="-1"><div class="loading-page">Загружаем рабочее пространство…</div></main>
+    <footer class="app-footer"><span>LEAD HUNTER <span class="footer-dot">·</span> Внутренняя разработка</span><a href="/react/#page=companies">Новый интерфейс компаний</a><span>Рабочие данные хранятся локально</span></footer>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <section id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></section>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Developer checks; not installed for end users or frozen into Electron.
+-r requirements.txt
+pytest>=9.0.3,<10
+# Independent QR decoding acceptance only; excluded from the desktop runtime.
+zxing-cpp==3.0.0

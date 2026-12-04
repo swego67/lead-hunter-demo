@@ -1,0 +1,32 @@
+/* Self-contained React workspace. No legacy stylesheet dependency. */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/navigation.css';
+@import './styles/companies.css';
+@import './styles/company-detail.css';
+@import './styles/workspace-pages.css';
+@import './styles/demo-studio.css';
+@import './styles/studio-overview.css';
+@import './styles/studio-motion.css';
+@import './styles/sales-workspace.css';
+@import './styles/parser-workspace.css';
+@import './styles/message-library.css';
+@import './styles/contact-workspace.css';
+@import './styles/appearance.css';
+@import './styles/result-map.css';
+@import './styles/settings.css';
+@import './styles/crm-quality.css';
+
+
+
+@import './styles/interaction-clarity.css';
+
+@import './styles/hunter-refresh.css';
+
+@import './styles/product-polish.css';
+
+@import './styles/refinement.css';
+
+@import './styles/completion.css';
+
+@import './styles/v4.css';

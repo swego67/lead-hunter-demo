@@ -1,0 +1,105 @@
+/* Lead Hunter workspace: graphite depth, mint actions, clear reading surfaces. */
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/Manrope-cyrillic-ext-variable.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/Manrope-cyrillic-variable.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/Manrope-latin-ext-variable.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/Manrope-latin-variable.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  color-scheme: light;
+  --canvas: #f3f6f5;
+  --surface: #ffffff;
+  --surface-soft: #edf2f0;
+  --surface-raised: #ffffff;
+  --ink: #182e31;
+  --muted: #536d70;
+  --line: #d5e1dd;
+  --line-strong: #b2c6bf;
+  --accent: #126b5a;
+  --accent-hover: #0d5648;
+  --accent-soft: #e1f2eb;
+  --on-accent: #ffffff;
+  --sidebar: #0d1518;
+  --sidebar-ink: #b7c8c8;
+  --sidebar-line: #30444a;
+  --sidebar-soft: #17252a;
+  --sidebar-muted: #a5b7bb;
+  --sidebar-bright: #f0f6f4;
+  --sidebar-glow: #203d3c;
+  --frame: #e2eae7;
+  --palette-hue: 165deg;
+  --studio-canvas: #0b1418;
+  --studio-accent: #b5ead9;
+  --studio-ink: #f1f4ef;
+  --studio-muted: #a6b3b3;
+  --focus: #167e69;
+  --danger: #a33e3e;
+  --danger-soft: #fff1ef;
+  --warning: #7d5614;
+  --warning-soft: #fbf2dd;
+  --blue-ink: #325e8e;
+  --blue-soft: #eaf1fa;
+  --violet-ink: #695186;
+  --violet-soft: #f0ebf8;
+  --radius: 20px;
+  --shadow: 0 8px 28px rgb(22 48 38 / .035), 0 1px 2px rgb(22 48 38 / .03);
+  --raised-shadow: 0 18px 48px rgb(22 48 38 / .08);
+  --ambient: rgb(40 125 102 / .055);
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #0d1518;
+  --frame: #080f11;
+  --surface: #17252a;
+  --surface-soft: #1c2d33;
+  --surface-raised: #23383f;
+  --ink: #f0f6f4;
+  --muted: #a5b7bb;
+  --line: #30444a;
+  --line-strong: #506b70;
+  --accent: #9fe5d4;
+  --accent-hover: #c0f4e7;
+  --accent-soft: #243f3b;
+  --on-accent: #102e29;
+  --focus: #b4f2df;
+  --danger: #ffc0b7;
+  --danger-soft: #35282a;
+  --warning: #e7ca8d;
+  --warning-soft: #332f25;
+  --blue-ink: #b0ceed;
+  --blue-soft: #263b4d;
+  --violet-ink: #d1bfeb;
+  --violet-soft: #363146;
+  --shadow: 0 8px 28px rgb(0 0 0 / .08), inset 0 1px rgb(231 255 248 / .025);
+  --raised-shadow: 0 20px 52px rgb(0 0 0 / .25);
+  --ambient: rgb(84 153 139 / .08);
+}

@@ -1,0 +1,7 @@
+playwright>=1.50,<2
+PyYAML>=6.0,<7
+Pillow>=13.0.0,<14
+tinycss2==1.5.1
+segno==1.6.6
+
+Telethon==1.45.0

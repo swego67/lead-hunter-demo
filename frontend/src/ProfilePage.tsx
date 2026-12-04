@@ -1,0 +1,7 @@
+import {useState} from 'react';
+import {useEffect} from 'react';
+import {serverMode,serverSession} from './serverSession';
+import type {ServerSession} from './serverSession';
+import {HunterMark} from './HunterMark';
+export function ProfilePage(){const [pending,setPending]=useState(false);if(serverMode())return <ServerProfile/>;return <section className="profile-page"><div className="profile-mark"><HunterMark/></div><p className="eyebrow">LEAD HUNTER</p><h1>Профиль</h1><p>Ваш аккаунт и доступ к возможностям Lead Hunter.</p><button className="button primary" onClick={()=>setPending(true)}>Зарегистрироваться</button>{pending?<p className="profile-notice" role="status">Регистрация в разработке. Скоро здесь появится ваш профиль.</p>:null}</section>;}
+function ServerProfile(){const [user,setUser]=useState<ServerSession|null>(null),[error,setError]=useState('');useEffect(()=>{let alive=true;void serverSession().then(u=>{if(alive)setUser(u);}).catch(e=>{if(alive)setError(e.message);});return()=>{alive=false;};},[]);return <section className="profile-page"><div className="profile-mark"><HunterMark/></div><h1>Профиль</h1><h2>{user?.name??'Ваше пространство'}</h2><p>Тестовый доступ по приглашению. Компании, файлы и предложения сохраняются в вашем отдельном пространстве на сервере.</p><p className="caption">Владелец сервера может отозвать приглашение. Для выхода используйте кнопку «Выйти» в боковой панели.</p>{error?<p role="alert" className="react-error">{error}</p>:null}</section>;}
